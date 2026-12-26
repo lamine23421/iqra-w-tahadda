@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <filter id="stickerBorder" x="-15%" y="-15%" width="130%" height="130%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="8" result="dilated"/>
+      <feFlood flood-color="#FFFFFF" result="white"/>
+      <feComposite in="white" in2="dilated" operator="in" result="border"/>
+      <feMerge>
+        <feMergeNode in="border"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#stickerBorder)" stroke="#1E2034" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sparkles -->
+    <path d="M44 58 L48 46 L52 58 L64 62 L52 66 L48 78 L44 66 L32 62 Z" fill="#F9CC58" stroke-width="3.5"/>
+    <path d="M196 66 L199 57 L202 66 L211 69 L202 72 L199 81 L196 72 L187 69 Z" fill="#F9CC58" stroke-width="3.5"/>
+    <circle cx="182" cy="186" r="6" fill="#52C8B8" stroke-width="3.5"/>
+    <circle cx="52" cy="176" r="5" fill="#F2726B" stroke-width="3.5"/>
+
+    <!-- Back two matching blue tokens -->
+    <circle cx="62" cy="126" r="30" fill="#58A8D8"/>
+    <circle cx="62" cy="126" r="20" fill="#7AC3EC" stroke="none"/>
+    <circle cx="54" cy="116" r="5" fill="#FFFFFF" opacity="0.7" stroke="none"/>
+    <circle cx="62" cy="126" r="8" fill="#2A6E99" stroke="none"/>
+
+    <circle cx="178" cy="126" r="30" fill="#58A8D8"/>
+    <circle cx="178" cy="126" r="20" fill="#7AC3EC" stroke="none"/>
+    <circle cx="170" cy="116" r="5" fill="#FFFFFF" opacity="0.7" stroke="none"/>
+    <circle cx="178" cy="126" r="8" fill="#2A6E99" stroke="none"/>
+
+    <!-- Bottom matching blue token -->
+    <circle cx="120" cy="178" r="28" fill="#58A8D8"/>
+    <circle cx="120" cy="178" r="18" fill="#7AC3EC" stroke="none"/>
+    <circle cx="112" cy="168" r="4.5" fill="#FFFFFF" opacity="0.7" stroke="none"/>
+    <circle cx="120" cy="178" r="7.5" fill="#2A6E99" stroke="none"/>
+
+    <!-- Odd One Out: smiling coral-gold starburst -->
+    <path d="M120 34 L135 66 L170 60 L153 91 L176 118 L142 124 L132 156 L120 130 L108 156 L98 124 L64 118 L87 91 L70 60 L105 66 Z" fill="#F26C60"/>
+    <path d="M120 48 L131 73 L156 69 L144 92 L160 111 L136 116 L120 120 Z" fill="#FF8E7A" stroke="none" opacity="0.65"/>
+    <!-- Cute face -->
+    <circle cx="107" cy="94" r="5.5" fill="#1E2034" stroke="none"/>
+    <circle cx="133" cy="94" r="5.5" fill="#1E2034" stroke="none"/>
+    <circle cx="105" cy="92" r="2" fill="#FFFFFF" stroke="none"/>
+    <circle cx="131" cy="92" r="2" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="98" cy="104" rx="5.5" ry="3.5" fill="#FFBFB3" stroke="none"/>
+    <ellipse cx="142" cy="104" rx="5.5" ry="3.5" fill="#FFBFB3" stroke="none"/>
+    <path d="M112 106 Q120 115 128 106" fill="none" stroke="#1E2034" stroke-width="4.5"/>
+    <!-- Tiny golden crown tilted on top -->
+    <path d="M98 48 L104 28 L120 40 L136 28 L142 48 Z" fill="#F9CC58"/>
+  </g>
+</svg>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="اقرأ وتحدّى — تطبيق تعليمي تفاعلي لتعليم القراءة من الصفر بأسلوب البطاقات الملوّنة والتحديات الفردية والجماعية. يعمل بدون إنترنت PWA." />
+  <meta name="theme-color" content="#18101a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="اقرأ وتحدّى" />
+  <title>اقرأ وتحدّى — تعلّم القراءة بالتحدي</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+
+  <!-- Crisp Arabic UI + Vocalized Reading Fonts, embedded locally (full offline, no external requests) -->
+  <link rel="stylesheet" href="css/fonts.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Cultural Sadu Geometric Top Ribbon -->
+  <div class="sadu-ribbon" aria-hidden="true"></div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-wrap" id="brand-home-trigger" role="button" tabindex="0">
+        <svg class="brand-emblem" viewBox="0 0 36 36" aria-hidden="true">
+          <polygon points="18,2 34,18 18,34 2,18" fill="#237d6f" stroke="#2e1c21" stroke-width="2.5"/>
+          <polygon points="18,8 28,18 18,28 8,18" fill="#b53139"/>
+          <polygon points="18,12.5 23.5,18 18,23.5 12.5,18" fill="#f9c954"/>
+        </svg>
+        <span class="brand-name" id="brand-name">اقرأ وتحدّى</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="surprise-btn-top" id="btn-surprise-top" aria-label="فاجئني">
+          <span>🎲</span>
+          <span id="surprise-label-top">فاجئني</span>
+        </button>
+        <button type="button" class="icon-square-btn" id="btn-sound-toggle" aria-label="تبديل الصوت">🔊</button>
+        <button type="button" class="icon-square-btn" id="btn-theme-toggle" aria-label="تبديل الثيم">☀️</button>
+      </div>
+    </header>
+
+    <!-- Compact Sub Navigation -->
+    <nav class="sub-nav" aria-label="التنقل الرئيسي">
+      <button type="button" class="sub-nav-btn active" id="nav-home" data-nav="home">الرئيسية</button>
+      <button type="button" class="sub-nav-btn" id="nav-how" data-nav="how">كيف نلعب؟</button>
+      <button type="button" class="sub-nav-btn" id="nav-teacher" data-nav="teacher">لوحة المعلم</button>
+      <button type="button" class="lang-pill-mini" id="btn-lang-toggle" aria-label="تبديل اللغة">FR</button>
+    </nav>
+
+    <!-- Dynamic Main Content Area -->
+    <main id="main-view"></main>
+  </div>
+
+  <!-- Fixed Bottom Team Control Dock (Image 1 signature layout) -->
+  <aside class="team-dock" id="team-dock" aria-label="شريط تحكم الفريقين">
+    <div class="dock-teams-row">
+      <button type="button" class="dock-team-pill team1 is-active" id="dock-t1-btn">
+        <span class="dock-team-name" id="dock-t1-name">الفريق الأول</span>
+        <span class="dock-counter" id="dock-t1-count">0/3</span>
+      </button>
+      <button type="button" class="dock-team-pill team2" id="dock-t2-btn">
+        <span class="dock-team-name" id="dock-t2-name">الفريق الثاني</span>
+        <span class="dock-counter" id="dock-t2-count">0/3</span>
+      </button>
+    </div>
+
+    <div class="dock-actions-row">
+      <button type="button" class="dock-surprise-btn" id="dock-surprise-btn">
+        <span>🎲</span>
+        <span id="dock-surprise-label">فاجئني</span>
+      </button>
+      <button type="button" class="dock-reset-btn" id="dock-reset-btn" aria-label="مسح الاختيارات">↺</button>
+      <button type="button" class="dock-start-btn" id="dock-start-btn">تجهيز الفريقين ←</button>
+    </div>
+
+    <div class="dock-hint" id="dock-hint">اضغط (+) على البطاقات لإضافتها إلى: الفريق الأول</div>
+  </aside>
+
+  <!-- Reusable Modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="إغلاق">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- App Modules -->
+  <script src="js/data/curriculum.js"></script>
+  <script src="js/engine/storage.js"></script>
+  <script src="js/engine/audio.js"></script>
+  <script src="js/views/gameplay.js"></script>
+  <script src="js/views/teacher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
